@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="2026年敬老节厦边小组3队敬老宴座位查询，按姓名查看台号、位号并在地图上定位。"
+    />
+    <meta name="theme-color" content="#f4efe4" />
+    <title>2026年敬老节 · 敬老宴寻座</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script src="./data/seating.js" defer></script>
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-wash" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <aside class="lookup-panel">
+        <header class="brand-block">
+          <div class="brand-line">
+            <span class="brand-seal" aria-hidden="true">座</span>
+            <span>2026年敬老节</span>
+          </div>
+          <h1>敬老宴<br /><span>寻座台</span></h1>
+          <p class="intro">输入姓名，查看台号和位号，再从学校正门飞到你的座位。</p>
+        </header>
+
+        <div class="stats" aria-label="座位数据概况">
+          <div>
+            <strong id="peopleCount">642</strong>
+            <span>已录入宾客</span>
+          </div>
+          <div>
+            <strong id="tableCount">68</strong>
+            <span>已录入台号</span>
+          </div>
+        </div>
+
+        <form class="search-form" id="searchForm" novalidate>
+          <label for="nameInput">查找姓名</label>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input
+              id="nameInput"
+              name="name"
+              type="search"
+              placeholder="例如：莫伟权"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-autocomplete="list"
+              aria-controls="suggestions"
+              aria-expanded="false"
+            />
+            <button type="submit" class="search-button" aria-label="查找座位">
+              <span>寻找</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+          <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+          <p class="search-help">重名时会列出不同台号和位号，请按现场桌牌选择。</p>
+        </form>
+
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+        <section class="result-card" id="resultCard" aria-live="polite" hidden>
+          <div class="result-topline">
+            <span>座位已找到</span>
+            <span class="zone-chip" id="zoneChip">主操场席区</span>
+          </div>
+          <h2 id="selectedName"></h2>
+          <div class="seat-numbers">
+            <div>
+              <strong id="tableCode">000</strong>
+              <span>号台</span>
+            </div>
+            <i aria-hidden="true"></i>
+            <div>
+              <strong id="seatCode">00</strong>
+              <span>号位</span>
+            </div>
+          </div>
+          <p class="duplicate-note" id="duplicateNote" hidden></p>
+          <p class="seat-note" id="seatNote" hidden></p>
+          <button class="replay-button" id="replayButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6M20 20v-6h-6"></path>
+              <path d="M5.6 15a7 7 0 0 0 11.7 2.4L20 14M4 10l2.7-2.4A7 7 0 0 1 18.4 9"></path>
+            </svg>
+            再播放一次寻座动画
+          </button>
+        </section>
+
+        <div class="empty-state" id="emptyState">
+          <div class="waypoint" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p>先查姓名，再沿地图上的飞行路线找到对应桌位。</p>
+        </div>
+
+        <footer class="privacy-note">
+          <strong>隐私提示</strong>
+          <span>本页不包含联系电话，仅展示查询所需的姓名、台号和位号。</span>
+        </footer>
+      </aside>
+
+      <section class="map-panel" aria-label="敬老宴场地部署图">
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-scene">
+            <div class="map-camera" id="mapCamera">
+              <div class="map-world" id="mapWorld">
+                <img
+                  class="venue-map"
+                  src="./assets/venue-plan.webp"
+                  alt="2026年敬老节学校场地部署图，桌面标有台号"
+                  draggable="false"
+                />
+
+                <svg
+                  class="flight-route"
+                  id="flightRoute"
+                  viewBox="0 0 1 1"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path id="routePath"></path>
+                </svg>
+
+                <div class="gate-marker" id="gateMarker" aria-label="学校正门">
+                  <span class="gate-dot"></span>
+                  <span class="gate-label">学校正门</span>
+                </div>
+
+                <div class="flight-dot" id="flightDot" aria-hidden="true"></div>
+
+                <div class="target-marker" id="targetMarker" aria-hidden="true" hidden>
+                  <span class="target-beam"></span>
+                  <span class="target-ring target-ring-a"></span>
+                  <span class="target-ring target-ring-b"></span>
+                  <span class="target-core"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-topbar">
+            <div class="map-title">
+              <span class="map-title-mark" aria-hidden="true"></span>
+              <span>场地部署图</span>
+            </div>
+            <button class="map-reset" id="resetButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5M20 15v5h-5M5 8a8 8 0 0 1 13.5-2M19 16A8 8 0 0 1 5.5 18"></path>
+              </svg>
+              查看全图
+            </button>
+          </div>
+
+          <div class="flight-hud" id="flightHud" role="status" aria-live="polite" hidden>
+            <span class="flight-pulse" aria-hidden="true"></span>
+            <span id="flightText">正在从学校正门出发</span>
+          </div>
+
+          <div class="arrived-card" id="arrivedCard" hidden>
+            <span>已到达</span>
+            <strong id="arrivedLocation"></strong>
+            <small id="arrivedPerson"></small>
+          </div>
+
+          <div class="map-legend">
+            <span><i class="legend-gate"></i>学校正门</span>
+            <span><i class="legend-seat"></i>目标桌位</span>
+          </div>
+
+          <div class="map-grain" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript">此页面需要启用 JavaScript 才能查询座位。</p>
+    </noscript>
+  </body>
+</html>

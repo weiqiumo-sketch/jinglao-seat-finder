@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="18" fill="#b93f2e"/>
+  <circle cx="48" cy="16" r="8" fill="#e4b54c" opacity=".85"/>
+  <text
+    x="32"
+    y="44"
+    fill="#fff8e9"
+    font-family="KaiTi, STKaiti, serif"
+    font-size="34"
+    font-weight="700"
+    text-anchor="middle"
+  >座</text>
+</svg>
