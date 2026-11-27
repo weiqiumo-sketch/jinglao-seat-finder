@@ -2,6 +2,10 @@
 
 这是一个纯静态网页，不需要安装框架或构建工具，可直接部署到 GitHub Pages。
 
+## 在线地址
+
+https://weiqiumo-sketch.github.io/jinglao-seat-finder/
+
 ## 主要功能
 
 - 按姓名查询台号和位号。
